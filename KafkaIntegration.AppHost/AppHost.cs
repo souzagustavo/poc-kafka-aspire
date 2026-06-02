@@ -7,11 +7,10 @@ var kafka = builder.AddKafka("kafka")
 var producer = builder.AddProject<Projects.KafkaIntegration_Producer>("producer")
        .WithReference(kafka)
        .WaitFor(kafka)
-       .WithReplicas(1);
+       .WithReplicas(0);
 
 builder.AddProject<Projects.KafkaIntegration_Consumer>("consumer")
        .WithReference(kafka)
-       .WaitFor(producer)
-       .WithReplicas(4);
+       .WithReplicas(1);
 
 builder.Build().Run();

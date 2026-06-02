@@ -1,4 +1,7 @@
 ﻿using Confluent.Kafka;
+using KafkaIntegration.Contracts;
+
+namespace KafkaIntegration.Consumer;
 
 public class KafkaConsumerWorker(
     IConsumer<string, string> consumer,
@@ -9,7 +12,7 @@ public class KafkaConsumerWorker(
         if (Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") == "Development")
         {
             logger.LogInformation("Aguardando 2 segundos para o Kafka iniciar e criar o tópico...");
-            Task.Delay(10000, stoppingToken).Wait(stoppingToken);            
+            Task.Delay(10000, stoppingToken).Wait(stoppingToken);
         }
 
         consumer.Subscribe("orders");
@@ -19,7 +22,7 @@ public class KafkaConsumerWorker(
             while (!stoppingToken.IsCancellationRequested)
             {
                 try
-                {                    
+                {
                     var result = consumer.Consume(stoppingToken);
 
                     logger.LogInformation(
@@ -38,7 +41,7 @@ public class KafkaConsumerWorker(
                     logger.LogError(ex, "Erro ao consumir mensagem do Kafka");
                 }
             }
-            
+
             consumer.Close();
 
         }, stoppingToken);
